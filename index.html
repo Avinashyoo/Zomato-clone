@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>zomato — discover great food &amp; restaurants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --red: #E23744;
+    --red-dark: #B41C2C;
+    --maroon: #7A1320;
+    --ink: #1C1C1C;
+    --ink-soft: #555661;
+    --gray: #6B6B6B;
+    --line: #ECECEC;
+    --paper: #FFFFFF;
+    --cream: #FFF8F1;
+    --panel: #FAFAFA;
+    --green: #267E3E;
+    --green-bright: #3CB043;
+    --amber: #E6A100;
+    --orange: #DB7C26;
+    --veg: #2E7D32;
+    --nonveg: #C0392B;
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+    --shadow-s: 0 1px 3px rgba(28,28,28,0.08);
+    --shadow-m: 0 10px 30px rgba(28,28,28,0.10);
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter', sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{ font-family:'Poppins', sans-serif; }
+  img,svg{display:block;}
+  button{ font-family:inherit; cursor:pointer; }
+  input{ font-family:inherit; }
+  a{ color:inherit; text-decoration:none; }
+  ::selection{ background:var(--red); color:#fff; }
+
+  :focus-visible{
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .container{ max-width:1180px; margin:0 auto; padding:0 24px; }
+
+  /* ---------- HEADER ---------- */
+  .header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header__inner{
+    display:flex; align-items:center; gap:18px;
+    padding:14px 24px;
+    max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    font-size:26px; font-weight:800; color:var(--red);
+    letter-spacing:-0.5px; white-space:nowrap;
+  }
+  .logo span{ color:var(--ink); }
+  .city-pill{
+    display:flex; align-items:center; gap:6px;
+    border:1.5px solid var(--line); border-radius:999px;
+    padding:8px 14px; font-size:13.5px; font-weight:600;
+    color:var(--ink); background:var(--panel);
+    flex-shrink:0;
+  }
+  .city-pill__dot{ color:var(--red); font-size:14px; }
+  .header__search{
+    flex:1; display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1.5px solid var(--line);
+    border-radius:999px; padding:9px 16px;
+    min-width:0;
+  }
+  .header__search input{
+    border:none; background:transparent; outline:none;
+    font-size:14px; width:100%; color:var(--ink);
+  }
+  .header__search input::placeholder{ color:#9A9AA2; }
+  .header__nav{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .btn-ghost{
+    border:none; background:none; font-size:14px; font-weight:600;
+    color:var(--ink); padding:9px 14px; border-radius:999px;
+    transition: background .2s var(--ease);
+  }
+  .btn-ghost:hover{ background:var(--panel); }
+  .btn-solid{
+    border:none; background:var(--red); color:#fff;
+    font-size:14px; font-weight:700; padding:10px 18px;
+    border-radius:999px; transition: background .2s var(--ease), transform .15s var(--ease);
+  }
+  .btn-solid:hover{ background:var(--red-dark); transform:translateY(-1px); }
+  .hamburger{ display:none; }
+
+  @media (max-width: 900px){
+    .header__search{ display:none; }
+    .header__nav .btn-ghost{ display:none; }
+    .city-pill span.city-name{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(900px 400px at 85% -10%, rgba(226,55,68,0.10), transparent 60%),
+      linear-gradient(180deg, var(--cream) 0%, #FFFFFF 100%);
+    padding:64px 24px 40px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero__inner{ max-width:1180px; margin:0 auto; }
+  .hero__eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12.5px; font-weight:700; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--red-dark);
+    background:#FDEAEA; padding:7px 14px; border-radius:999px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(30px, 5vw, 50px); line-height:1.1;
+    font-weight:800; margin:0 0 14px; max-width:680px;
+    letter-spacing:-0.5px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--red);
+    position:relative;
+  }
+  .hero p.sub{
+    font-size:16px; color:var(--ink-soft); max-width:520px;
+    margin:0 0 30px; line-height:1.55;
+  }
+
+  .search-box{
+    position:relative;
+    display:flex; align-items:stretch; gap:0;
+    background:#fff; border:1.5px solid var(--line);
+    border-radius:var(--radius-m); box-shadow:var(--shadow-m);
+    max-width:640px; overflow:visible;
+  }
+  .search-box__field{
+    flex:1; display:flex; align-items:center; gap:10px;
+    padding:16px 18px; min-width:0;
+  }
+  .search-box__field svg{ flex-shrink:0; color:var(--gray); }
+  .search-box__field input{
+    border:none; outline:none; font-size:15px; width:100%;
+    color:var(--ink); background:transparent;
+  }
+  .search-box__field input::placeholder{ color:#A6A6AE; }
+  .search-box__go{
+    border:none; background:var(--red); color:#fff;
+    font-weight:700; font-size:14px; padding:0 26px;
+    border-radius:0 var(--radius-m) var(--radius-m) 0;
+    transition: background .2s var(--ease);
+  }
+  .search-box__go:hover{ background:var(--red-dark); }
+
+  .suggest{
+    position:absolute; top:calc(100% + 8px); left:0; right:0;
+    background:#fff; border:1px solid var(--line);
+    border-radius:var(--radius-m); box-shadow:var(--shadow-m);
+    overflow:hidden; z-index:40;
+  }
+  .suggest__item{
+    display:flex; align-items:center; gap:10px;
+    padding:11px 16px; font-size:14px; font-weight:500;
+    border-bottom:1px solid var(--line);
+    transition: background .15s var(--ease);
+  }
+  .suggest__item:last-child{ border-bottom:none; }
+  .suggest__item:hover, .suggest__item:focus-visible{ background:var(--panel); }
+  .suggest__tag{ color:#B9B9C2; font-size:11.5px; margin-left:auto; }
+
+  .quick-tags{
+    display:flex; flex-wrap:wrap; gap:9px; margin-top:18px;
+  }
+  .quick-tag{
+    border:1.5px solid var(--line); background:#fff;
+    border-radius:999px; padding:8px 15px; font-size:13px;
+    font-weight:600; color:var(--ink-soft);
+    transition: border-color .2s var(--ease), color .2s var(--ease), transform .15s var(--ease);
+  }
+  .quick-tag:hover{ border-color:var(--red); color:var(--red-dark); transform:translateY(-1px); }
+
+  /* ---------- CUISINE STRIP ---------- */
+  .cuisine-strip{ padding:30px 24px 6px; }
+  .cuisine-strip__inner{ max-width:1180px; margin:0 auto; }
+  .section-label{
+    font-size:12.5px; font-weight:700; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--gray); margin:0 0 14px;
+  }
+  .chip-row{
+    display:flex; gap:10px; overflow-x:auto; padding-bottom:6px;
+    scrollbar-width:thin;
+  }
+  .chip-row::-webkit-scrollbar{ height:6px; }
+  .chip-row::-webkit-scrollbar-thumb{ background:var(--line); border-radius:99px; }
+  .chip{
+    flex-shrink:0; display:flex; align-items:center; gap:7px;
+    border:1.5px solid var(--line); background:#fff;
+    border-radius:999px; padding:9px 16px 9px 12px;
+    font-size:13.5px; font-weight:600; color:var(--ink);
+    transition: all .18s var(--ease);
+  }
+  .chip__emoji{ font-size:16px; }
+  .chip.active{
+    background:var(--red); border-color:var(--red); color:#fff;
+  }
+  .chip:hover:not(.active){ border-color:#D8D8DD; background:var(--panel); }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    max-width:1180px; margin:0 auto; padding:22px 24px 4px;
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+  }
+  .result-count{ font-size:14.5px; color:var(--ink-soft); margin-right:auto; }
+  .result-count b{ color:var(--ink); }
+  .select-wrap{ position:relative; }
+  select.sort-select{
+    appearance:none; border:1.5px solid var(--line); background:#fff;
+    border-radius:999px; padding:9px 34px 9px 16px;
+    font-size:13.5px; font-weight:600; color:var(--ink);
+  }
+  .select-wrap::after{
+    content:'▾'; position:absolute; right:14px; top:50%;
+    transform:translateY(-50%); pointer-events:none; color:var(--gray); font-size:11px;
+  }
+  .veg-toggle{
+    display:flex; align-items:center; gap:8px;
+    border:1.5px solid var(--line); border-radius:999px;
+    padding:7px 14px 7px 7px; font-size:13.5px; font-weight:600;
+  }
+  .switch{
+    width:34px; height:19px; border-radius:99px; background:var(--line);
+    position:relative; transition:background .2s var(--ease); border:none; padding:0;
+  }
+  .switch::after{
+    content:''; position:absolute; top:2px; left:2px;
+    width:15px; height:15px; border-radius:50%; background:#fff;
+    box-shadow:0 1px 2px rgba(0,0,0,0.25);
+    transition:transform .2s var(--ease);
+  }
+  .switch.on{ background:var(--veg); }
+  .switch.on::after{ transform:translateX(15px); }
+  .clear-btn{
+    border:none; background:none; color:var(--red-dark); font-weight:700;
+    font-size:13.5px; padding:9px 6px;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid-section{ max-width:1180px; margin:0 auto; padding:20px 24px 70px; }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(266px, 1fr));
+    gap:22px; margin-top:8px;
+  }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:var(--radius-l);
+    overflow:hidden; text-align:left; border-width:1px;
+    display:block; width:100%; padding:0; margin:0;
+    font:inherit; color:inherit; appearance:none;
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease);
+    animation: cardIn .5s var(--ease) both;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:var(--shadow-m); }
+  @keyframes cardIn{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .card__media{
+    position:relative; height:150px; display:flex; align-items:center; justify-content:center;
+    font-size:46px;
+  }
+  .card__badge{
+    position:absolute; top:10px; left:10px;
+    background:rgba(255,255,255,0.92); color:var(--ink);
+    font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px;
+  }
+  .card__veg{
+    position:absolute; top:10px; right:10px;
+    width:16px; height:16px; border-radius:3px;
+    display:flex; align-items:center; justify-content:center;
+    background:#fff;
+  }
+  .card__veg.veg{ border:2px solid var(--veg); }
+  .card__veg.nonveg{ border:2px solid var(--nonveg); }
+  .card__veg::after{
+    content:''; width:7px; height:7px; border-radius:50%;
+  }
+  .card__veg.veg::after{ background:var(--veg); }
+  .card__veg.nonveg::after{ background:var(--nonveg); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); border-radius:0; }
+  .card__body{ padding:14px 16px 16px; }
+  .card__top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  .card__name{ font-size:16.5px; font-weight:700; margin:0; line-height:1.25; }
+  .rating-badge{
+    flex-shrink:0; display:flex; align-items:center; gap:4px;
+    color:#fff; font-size:12.5px; font-weight:700;
+    padding:4px 7px; border-radius:6px;
+  }
+  .card__cuisines{
+    font-size:13px; color:var(--gray); margin:6px 0 0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .card__meta{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:11px; font-size:13px; color:var(--ink-soft); font-weight:500;
+  }
+  .card__meta .dot{ margin:0 6px; color:#D2D2D8; }
+
+  .empty-state{
+    text-align:center; padding:70px 20px; color:var(--ink-soft);
+  }
+  .empty-state .icon{ font-size:42px; margin-bottom:14px; }
+  .empty-state h3{ margin:0 0 8px; font-size:19px; color:var(--ink); }
+  .empty-state p{ margin:0 0 18px; font-size:14.5px; }
+
+  /* ---------- MODAL ---------- */
+  .backdrop{
+    position:fixed; inset:0; background:rgba(20,16,16,0.55);
+    display:flex; align-items:flex-end; justify-content:center;
+    z-index:100; animation:fadeIn .2s var(--ease);
+  }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+  @media (min-width:760px){
+    .backdrop{ align-items:center; }
+  }
+  .modal{
+    background:#fff; width:100%; max-width:640px;
+    max-height:88vh; overflow-y:auto;
+    border-radius:20px 20px 0 0;
+    animation: slideUp .28s var(--ease);
+  }
+  @media (min-width:760px){
+    .modal{ border-radius:var(--radius-l); }
+  }
+  @keyframes slideUp{ from{ transform:translateY(40px); opacity:0;} to{transform:translateY(0); opacity:1;} }
+  .modal__banner{
+    height:130px; display:flex; align-items:center; justify-content:center;
+    font-size:54px; position:relative;
+  }
+  .modal__close{
+    position:absolute; top:12px; right:12px;
+    width:34px; height:34px; border-radius:50%; border:none;
+    background:rgba(255,255,255,0.92); font-size:16px; font-weight:700;
+  }
+  .modal__head{ padding:18px 22px 6px; }
+  .modal__head h2{ margin:0 0 6px; font-size:21px; }
+  .modal__tags{ font-size:13.5px; color:var(--gray); margin:0 0 10px; }
+  .modal__row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px; }
+  .modal__locality{ font-size:13.5px; color:var(--ink-soft); }
+  .modal__divider{ height:8px; background:var(--panel); margin:6px 0 0; }
+  .menu{ padding:18px 22px 100px; }
+  .menu h3{ font-size:15px; margin:0 0 14px; }
+  .menu-item{
+    display:flex; align-items:center; gap:14px;
+    padding:14px 0; border-bottom:1px solid var(--line);
+  }
+  .menu-item:last-child{ border-bottom:none; }
+  .menu-item__veg{ width:14px; height:14px; border-radius:3px; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .menu-item__info{ flex:1; min-width:0; }
+  .menu-item__name{ font-size:14.5px; font-weight:600; margin:0 0 4px; }
+  .menu-item__price{ font-size:13.5px; color:var(--ink-soft); }
+  .stepper{
+    display:flex; align-items:center; gap:0; border:1.5px solid var(--green); border-radius:8px;
+    overflow:hidden; flex-shrink:0;
+  }
+  .stepper button{
+    border:none; background:#fff; color:var(--green); font-weight:800; font-size:15px;
+    width:30px; height:30px;
+  }
+  .stepper button:hover{ background:#EAF6EC; }
+  .stepper span{ font-size:13.5px; font-weight:700; min-width:20px; text-align:center; }
+  .add-btn{
+    border:1.5px solid var(--green); background:#fff; color:var(--green);
+    font-weight:700; font-size:13px; padding:8px 16px; border-radius:8px;
+  }
+  .add-btn:hover{ background:#EAF6EC; }
+
+  /* ---------- CART BAR ---------- */
+  .cart-bar{
+    position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+    background:var(--ink); color:#fff; border-radius:999px;
+    padding:13px 22px; display:flex; align-items:center; gap:14px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.28); z-index:80;
+    font-size:14px; font-weight:600; border:none;
+    animation: slideUp .25s var(--ease);
+  }
+  .cart-bar b{ color:var(--green-bright); }
+
+  .drawer-backdrop{
+    position:fixed; inset:0; background:rgba(20,16,16,0.5); z-index:110;
+    display:flex; justify-content:flex-end;
+  }
+  .drawer{
+    background:#fff; width:100%; max-width:380px; height:100%;
+    padding:22px; overflow-y:auto; animation: slideLeft .25s var(--ease);
+  }
+  @keyframes slideLeft{ from{ transform:translateX(30px); opacity:0;} to{transform:translateX(0);opacity:1;} }
+  .drawer h3{ margin:0 0 4px; font-size:18px; }
+  .drawer .restaurant-name{ font-size:13.5px; color:var(--gray); margin:0 0 18px; }
+  .drawer-item{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .drawer-item__name{ font-size:14px; font-weight:600; }
+  .drawer-total{ display:flex; justify-content:space-between; font-size:15px; font-weight:700; padding:16px 0; }
+  .pay-btn{
+    width:100%; background:var(--red); color:#fff; border:none; border-radius:10px;
+    padding:14px; font-weight:700; font-size:14.5px; margin-top:6px;
+  }
+  .pay-btn:hover{ background:var(--red-dark); }
+  .drawer-close{
+    border:none; background:var(--panel); border-radius:50%;
+    width:32px; height:32px; font-weight:700; float:right;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer{ background:var(--ink); color:#cfcfd4; padding:50px 24px 24px; margin-top:30px; }
+  .footer__inner{ max-width:1180px; margin:0 auto; }
+  .footer__grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+    gap:30px; padding-bottom:34px; border-bottom:1px solid #333338;
+  }
+  .footer__col h4{ color:#fff; font-size:13.5px; margin:0 0 14px; letter-spacing:0.03em; }
+  .footer__col a{ display:block; font-size:13.5px; color:#9c9ca3; margin-bottom:10px; transition:color .15s; }
+  .footer__col a:hover{ color:#fff; }
+  .footer__bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:10px; padding-top:22px; font-size:12.5px; color:#75757c;
+  }
+  .footer__logo{ font-size:20px; font-weight:800; color:var(--red); margin-bottom:12px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<script type="text/plain" id="app-source">
+const { useState, useMemo, useRef, useEffect } = React;
+
+/* ---------------- DATA ---------------- */
+
+const CUISINES = [
+  { name: "North Indian", emoji: "🍛" },
+  { name: "South Indian", emoji: "🥞" },
+  { name: "Chinese", emoji: "🥡" },
+  { name: "Biryani", emoji: "🍚" },
+  { name: "Italian", emoji: "🍕" },
+  { name: "Cafe", emoji: "☕" },
+  { name: "Desserts", emoji: "🍰" },
+  { name: "Burgers", emoji: "🍔" },
+  { name: "Healthy", emoji: "🥗" },
+  { name: "Street Food", emoji: "🌮" },
+  { name: "Mughlai", emoji: "🍢" },
+];
+
+function menu(items){
+  return items.map((it, i) => ({ id: i + 1, ...it }));
+}
+
+const RESTAURANTS = [
+  {
+    id: 1, name: "Spice Route Kitchen", locality: "Indiranagar",
+    cuisines: ["North Indian", "Mughlai"], rating: 4.5, cost: 600,
+    time: "30-35 mins", isVeg: false, promoted: true,
+    gradient: ["#FFE3D8", "#FFC9B3"], emoji: "🍛",
+    menuItems: menu([
+      { name: "Butter Chicken", price: 320, veg: false },
+      { name: "Dal Makhani", price: 230, veg: true },
+      { name: "Garlic Naan", price: 60, veg: true },
+      { name: "Seekh Kebab", price: 280, veg: false },
+    ]),
+  },
+  {
+    id: 2, name: "Wok This Way", locality: "Koramangala",
+    cuisines: ["Chinese"], rating: 4.2, cost: 450,
+    time: "25-30 mins", isVeg: false, promoted: false,
+    gradient: ["#FFE9C7", "#FFD27A"], emoji: "🥡",
+    menuItems: menu([
+      { name: "Veg Hakka Noodles", price: 190, veg: true },
+      { name: "Chilli Chicken", price: 260, veg: false },
+      { name: "Spring Rolls", price: 170, veg: true },
+      { name: "Schezwan Fried Rice", price: 210, veg: true },
+    ]),
+  },
+  {
+    id: 3, name: "Biryani Junction", locality: "HSR Layout",
+    cuisines: ["Biryani", "Mughlai"], rating: 4.6, cost: 350,
+    time: "35-40 mins", isVeg: false, promoted: true,
+    gradient: ["#F4DCC4", "#E8B88A"], emoji: "🍚",
+    menuItems: menu([
+      { name: "Hyderabadi Chicken Biryani", price: 260, veg: false },
+      { name: "Veg Dum Biryani", price: 210, veg: true },
+      { name: "Mirchi Ka Salan", price: 90, veg: true },
+      { name: "Raita", price: 50, veg: true },
+    ]),
+  },
+  {
+    id: 4, name: "Pizza Mojo", locality: "Whitefield",
+    cuisines: ["Italian", "Pizza"], rating: 4.1, cost: 500,
+    time: "30-35 mins", isVeg: false, promoted: false,
+    gradient: ["#FDE0E0", "#F8B6B6"], emoji: "🍕",
+    menuItems: menu([
+      { name: "Margherita Pizza", price: 280, veg: true },
+      { name: "Pepperoni Pizza", price: 360, veg: false },
+      { name: "Garlic Bread", price: 140, veg: true },
+      { name: "Pasta Arrabbiata", price: 250, veg: true },
+    ]),
+  },
+  {
+    id: 5, name: "Cafe Latte Loom", locality: "Indiranagar",
+    cuisines: ["Cafe", "Desserts"], rating: 4.4, cost: 400,
+    time: "20-25 mins", isVeg: true, promoted: false,
+    gradient: ["#E8DFFB", "#CBB8F5"], emoji: "☕",
+    menuItems: menu([
+      { name: "Cappuccino", price: 150, veg: true },
+      { name: "Belgian Waffle", price: 220, veg: true },
+      { name: "Avocado Toast", price: 240, veg: true },
+      { name: "Cold Brew", price: 170, veg: true },
+    ]),
+  },
+  {
+    id: 6, name: "Burger Bunker", locality: "Koramangala",
+    cuisines: ["Burgers"], rating: 3.9, cost: 320,
+    time: "20-25 mins", isVeg: false, promoted: false,
+    gradient: ["#FFF1C2", "#FFE08A"], emoji: "🍔",
+    menuItems: menu([
+      { name: "Classic Cheese Burger", price: 180, veg: false },
+      { name: "Veg Crunch Burger", price: 150, veg: true },
+      { name: "Loaded Fries", price: 130, veg: true },
+      { name: "Peri Peri Wings", price: 220, veg: false },
+    ]),
+  },
+  {
+    id: 7, name: "The Curry Leaf", locality: "Jayanagar",
+    cuisines: ["South Indian"], rating: 4.3, cost: 250,
+    time: "25-30 mins", isVeg: true, promoted: false,
+    gradient: ["#DFF3E1", "#B6E6BB"], emoji: "🥞",
+    menuItems: menu([
+      { name: "Masala Dosa", price: 110, veg: true },
+      { name: "Idli Sambar (4 pcs)", price: 90, veg: true },
+      { name: "Filter Coffee", price: 50, veg: true },
+      { name: "Medu Vada", price: 80, veg: true },
+    ]),
+  },
+  {
+    id: 8, name: "Green Bowl Co.", locality: "HSR Layout",
+    cuisines: ["Healthy"], rating: 4.0, cost: 380,
+    time: "25-30 mins", isVeg: true, promoted: false,
+    gradient: ["#E2F3DA", "#B9E3A3"], emoji: "🥗",
+    menuItems: menu([
+      { name: "Quinoa Power Bowl", price: 260, veg: true },
+      { name: "Grilled Paneer Salad", price: 240, veg: true },
+      { name: "Detox Juice", price: 120, veg: true },
+      { name: "Hummus & Pita", price: 180, veg: true },
+    ]),
+  },
+  {
+    id: 9, name: "Sweet Tooth Diaries", locality: "Whitefield",
+    cuisines: ["Desserts"], rating: 4.5, cost: 300,
+    time: "20-25 mins", isVeg: true, promoted: true,
+    gradient: ["#FBE2EE", "#F4B8D6"], emoji: "🍰",
+    menuItems: menu([
+      { name: "Belgian Chocolate Cake", price: 180, veg: true },
+      { name: "Red Velvet Pastry", price: 120, veg: true },
+      { name: "Gulab Jamun (4 pcs)", price: 90, veg: true },
+      { name: "Tiramisu Jar", price: 160, veg: true },
+    ]),
+  },
+  {
+    id: 10, name: "Roll Royce Rolls", locality: "Jayanagar",
+    cuisines: ["Street Food", "Mughlai"], rating: 3.8, cost: 200,
+    time: "15-20 mins", isVeg: false, promoted: false,
+    gradient: ["#FDEAD2", "#F8CB94"], emoji: "🌮",
+    menuItems: menu([
+      { name: "Chicken Kathi Roll", price: 140, veg: false },
+      { name: "Paneer Tikka Roll", price: 120, veg: true },
+      { name: "Egg Cheese Roll", price: 110, veg: false },
+      { name: "Masala Fries", price: 90, veg: true },
+    ]),
+  },
+  {
+    id: 11, name: "Bombay Brasserie", locality: "MG Road",
+    cuisines: ["North Indian", "Street Food"], rating: 4.2, cost: 450,
+    time: "30-35 mins", isVeg: false, promoted: false,
+    gradient: ["#FBE3CF", "#F2BD8E"], emoji: "🍛",
+    menuItems: menu([
+      { name: "Pav Bhaji", price: 150, veg: true },
+      { name: "Vada Pav (2 pcs)", price: 70, veg: true },
+      { name: "Chicken Tikka", price: 280, veg: false },
+      { name: "Kulfi Falooda", price: 130, veg: true },
+    ]),
+  },
+  {
+    id: 12, name: "Dragon's Wok", locality: "MG Road",
+    cuisines: ["Chinese", "Street Food"], rating: 3.6, cost: 280,
+    time: "20-25 mins", isVeg: false, promoted: false,
+    gradient: ["#FBE0DC", "#F2AFA4"], emoji: "🥡",
+    menuItems: menu([
+      { name: "Momos (Steamed)", price: 120, veg: true },
+      { name: "Chicken Manchurian", price: 230, veg: false },
+      { name: "Veg Fried Rice", price: 160, veg: true },
+      { name: "Chilli Paneer", price: 220, veg: true },
+    ]),
+  },
+];
+
+/* ---------------- HELPERS ---------------- */
+
+function ratingColor(r){
+  if (r >= 4.5) return "#0B5D34";
+  if (r >= 4.0) return "var(--green-bright)";
+  if (r >= 3.5) return "#8BC34A";
+  if (r >= 3.0) return "var(--orange)";
+  return "var(--nonveg)";
+}
+
+function VegMark({ isVeg, small }){
+  return (
+    <span className={"card__veg " + (isVeg ? "veg" : "nonveg")}
+      style={ small ? { position:"static", width:14, height:14 } : {} }
+      aria-label={isVeg ? "Pure veg" : "Non-veg"} />
+  );
+}
+
+/* ---------------- HEADER ---------------- */
+
+function Header({ query, setQuery, onSearchFocus }){
+  return (
+    <header className="header">
+      <div className="header__inner">
+        <div className="logo">zom<span>ato</span></div>
+        <div className="city-pill">
+          <span className="city-pill__dot">📍</span>
+          <span className="city-name">Bengaluru</span>
+        </div>
+        <div className="header__search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            placeholder="Search for restaurant, cuisine or dish"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            onFocus={onSearchFocus}
+          />
+        </div>
+        <nav className="header__nav">
+          <button className="btn-ghost">Log in</button>
+          <button className="btn-solid">Add Restaurant</button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/* ---------------- HERO ---------------- */
+
+function Hero({ query, setQuery, onPickSuggestion }){
+  const [focused, setFocused] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    function onClick(e){
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) setFocused(false);
+    }
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  const suggestions = useMemo(() => {
+    if (!query.trim()) return [];
+    const q = query.toLowerCase();
+    const matches = [];
+    RESTAURANTS.forEach(r => {
+      if (r.name.toLowerCase().includes(q)) matches.push({ label: r.name, tag: "Restaurant" });
+    });
+    CUISINES.forEach(c => {
+      if (c.name.toLowerCase().includes(q)) matches.push({ label: c.name, tag: "Cuisine" });
+    });
+    return matches.slice(0, 5);
+  }, [query]);
+
+  function scrollToGrid(){
+    const el = document.getElementById("restaurant-grid");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  return (
+    <section className="hero" id="hero">
+      <div className="hero__inner">
+        <span className="hero__eyebrow">Bengaluru · 5,400+ places to eat</span>
+        <h1>Find your next <em>favourite meal</em>, not just a restaurant.</h1>
+        <p className="sub">Search by dish, cuisine or craving — we'll line up the places worth ordering from tonight.</p>
+
+        <div className="search-box" ref={wrapRef}>
+          <div className="search-box__field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input
+              placeholder="Try 'biryani', 'cafe' or a restaurant name"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onFocus={() => setFocused(true)}
+            />
+          </div>
+          <button className="search-box__go" onClick={scrollToGrid}>Search</button>
+
+          {focused && suggestions.length > 0 && (
+            <div className="suggest">
+              {suggestions.map((s, i) => (
+                <button key={i} className="suggest__item" onClick={() => { onPickSuggestion(s.label); setFocused(false); scrollToGrid(); }}>
+                  {s.label}
+                  <span className="suggest__tag">{s.tag}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="quick-tags">
+          {["Biryani", "Pizza", "South Indian", "Cafe", "Desserts", "Chinese"].map(t => (
+            <button key={t} className="quick-tag" onClick={() => { setQuery(t); scrollToGrid(); }}>{t}</button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- CUISINE STRIP ---------------- */
+
+function CuisineStrip({ active, toggle }){
+  return (
+    <section className="cuisine-strip">
+      <div className="cuisine-strip__inner">
+        <p className="section-label">Browse by cuisine</p>
+        <div className="chip-row">
+          {CUISINES.map(c => (
+            <button
+              key={c.name}
+              className={"chip" + (active.has(c.name) ? " active" : "")}
+              onClick={() => toggle(c.name)}
+              aria-pressed={active.has(c.name)}
+            >
+              <span className="chip__emoji">{c.emoji}</span>{c.name}
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------- CONTROLS ---------------- */
+
+function Controls({ count, sortBy, setSortBy, pureVeg, setPureVeg, onClear, filtersActive }){
+  return (
+    <div className="controls">
+      <p className="result-count"><b>{count}</b> {count === 1 ? "place" : "places"} to eat</p>
+      <div className="select-wrap">
+        <select className="sort-select" value={sortBy} onChange={e => setSortBy(e.target.value)}>
+          <option value="relevance">Sort: Relevance</option>
+          <option value="rating">Sort: Rating, high to low</option>
+          <option value="costLow">Sort: Cost, low to high</option>
+          <option value="costHigh">Sort: Cost, high to low</option>
+        </select>
+      </div>
+      <button className={"veg-toggle"} onClick={() => setPureVeg(v => !v)}>
+        <span className={"switch" + (pureVeg ? " on" : "")} />
+        Pure veg only
+      </button>
+      {filtersActive && <button className="clear-btn" onClick={onClear}>Clear filters</button>}
+    </div>
+  );
+}
+
+/* ---------------- CARD ---------------- */
+
+function RestaurantCard({ r, onOpen }){
+  return (
+    <button className="card" onClick={() => onOpen(r.id)}>
+      <div className="card__media" style={{ background: `linear-gradient(135deg, ${r.gradient[0]}, ${r.gradient[1]})` }}>
+        {r.promoted && <span className="card__badge">Promoted</span>}
+        <VegMark isVeg={r.isVeg} />
+        {r.emoji}
+      </div>
+      <div className="card__body">
+        <div className="card__top">
+          <h3 className="card__name">{r.name}</h3>
+          <span className="rating-badge" style={{ background: ratingColor(r.rating) }}>★ {r.rating.toFixed(1)}</span>
+        </div>
+        <p className="card__cuisines">{r.cuisines.join(", ")} · {r.locality}</p>
+        <div className="card__meta">
+          <span>{r.time}</span>
+          <span><span className="dot">•</span>₹{r.cost} for two</span>
+        </div>
+      </div>
+    </button>
+  );
+}
+
+/* ---------------- MODAL ---------------- */
+
+function RestaurantModal({ restaurant, cart, onClose, onAdd, onRemove }){
+  useEffect(() => {
+    function onKey(e){ if (e.key === "Escape") onClose(); }
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
+  }, []);
+
+  if (!restaurant) return null;
+  const r = restaurant;
+  const qtyFor = (itemId) => (cart.restaurantId === r.id && cart.items[itemId]) ? cart.items[itemId].qty : 0;
+
+  return (
+    <div className="backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="modal" role="dialog" aria-modal="true" aria-label={r.name}>
+        <div className="modal__banner" style={{ background: `linear-gradient(135deg, ${r.gradient[0]}, ${r.gradient[1]})` }}>
+          {r.emoji}
+          <button className="modal__close" onClick={onClose} aria-label="Close">✕</button>
+        </div>
+        <div className="modal__head">
+          <h2>{r.name}</h2>
+          <p className="modal__tags">{r.cuisines.join(", ")}</p>
+          <div className="modal__row">
+            <span className="rating-badge" style={{ background: ratingColor(r.rating) }}>★ {r.rating.toFixed(1)}</span>
+            <span className="modal__locality">{r.time} · ₹{r.cost} for two · {r.locality}</span>
+          </div>
+        </div>
+        <div className="modal__divider" />
+        <div className="menu">
+          <h3>Menu</h3>
+          {r.menuItems.map(item => {
+            const qty = qtyFor(item.id);
+            return (
+              <div className="menu-item" key={item.id}>
+                <span className="menu-item__veg" style={{ border: `2px solid ${item.veg ? "var(--veg)" : "var(--nonveg)"}` }}>
+                  <span style={{ width:6, height:6, borderRadius: item.veg ? "50%" : 0, background: item.veg ? "var(--veg)" : "var(--nonveg)", clipPath: item.veg ? "none" : "polygon(50% 0%, 0% 100%, 100% 100%)" }} />
+                </span>
+                <div className="menu-item__info">
+                  <p className="menu-item__name">{item.name}</p>
+                  <p className="menu-item__price">₹{item.price}</p>
+                </div>
+                {qty === 0 ? (
+                  <button className="add-btn" onClick={() => onAdd(r, item)}>ADD</button>
+                ) : (
+                  <div className="stepper">
+                    <button onClick={() => onRemove(r, item)} aria-label="Remove one">−</button>
+                    <span>{qty}</span>
+                    <button onClick={() => onAdd(r, item)} aria-label="Add one">+</button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- CART ---------------- */
+
+function cartCount(cart){
+  return Object.values(cart.items).reduce((sum, it) => sum + it.qty, 0);
+}
+function cartTotal(cart){
+  return Object.values(cart.items).reduce((sum, it) => sum + it.qty * it.price, 0);
+}
+
+function CartDrawer({ cart, onClose, onAdd, onRemove }){
+  const items = Object.values(cart.items);
+  return (
+    <div className="drawer-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="drawer">
+        <button className="drawer-close" onClick={onClose} aria-label="Close cart">✕</button>
+        <h3>Your cart</h3>
+        <p className="restaurant-name">{cart.restaurantName}</p>
+        {items.map(it => (
+          <div className="drawer-item" key={it.id}>
+            <span className="drawer-item__name">{it.name}</span>
+            <div className="stepper">
+              <button onClick={() => onRemove(null, it)}>−</button>
+              <span>{it.qty}</span>
+              <button onClick={() => onAdd(null, it)}>+</button>
+            </div>
+          </div>
+        ))}
+        <div className="drawer-total">
+          <span>Total</span>
+          <span>₹{cartTotal(cart)}</span>
+        </div>
+        <button className="pay-btn" onClick={() => alert("This is a demo build — checkout isn't wired up, but your order looks delicious.")}>
+          Proceed to pay
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ---------------- APP ---------------- */
+
+function App(){
+  const [query, setQuery] = useState("");
+  const [activeCuisines, setActiveCuisines] = useState(new Set());
+  const [pureVeg, setPureVeg] = useState(false);
+  const [sortBy, setSortBy] = useState("relevance");
+  const [openId, setOpenId] = useState(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [cart, setCart] = useState({ restaurantId: null, restaurantName: null, items: {} });
+
+  function toggleCuisine(name){
+    setActiveCuisines(prev => {
+      const next = new Set(prev);
+      next.has(name) ? next.delete(name) : next.add(name);
+      return next;
+    });
+  }
+
+  const filtered = useMemo(() => {
+    let list = RESTAURANTS.filter(r => {
+      const q = query.trim().toLowerCase();
+      const matchesQuery = !q ||
+        r.name.toLowerCase().includes(q) ||
+        r.cuisines.some(c => c.toLowerCase().includes(q)) ||
+        r.locality.toLowerCase().includes(q);
+      const matchesCuisine = activeCuisines.size === 0 ||
+        r.cuisines.some(c => activeCuisines.has(c));
+      const matchesVeg = !pureVeg || r.isVeg;
+      return matchesQuery && matchesCuisine && matchesVeg;
+    });
+
+    if (sortBy === "rating") list = [...list].sort((a, b) => b.rating - a.rating);
+    if (sortBy === "costLow") list = [...list].sort((a, b) => a.cost - b.cost);
+    if (sortBy === "costHigh") list = [...list].sort((a, b) => b.cost - a.cost);
+    return list;
+  }, [query, activeCuisines, pureVeg, sortBy]);
+
+  function clearFilters(){
+    setQuery(""); setActiveCuisines(new Set()); setPureVeg(false); setSortBy("relevance");
+  }
+
+  function handleAdd(restaurant, item){
+    setCart(prev => {
+      const switchingRestaurant = prev.restaurantId && restaurant && prev.restaurantId !== restaurant.id && cartCount(prev) > 0;
+      if (switchingRestaurant){
+        const ok = window.confirm(`Your cart has items from ${prev.restaurantName}. Start a new cart with items from ${restaurant.name}?`);
+        if (!ok) return prev;
+        return {
+          restaurantId: restaurant.id,
+          restaurantName: restaurant.name,
+          items: { [item.id]: { id: item.id, name: item.name, price: item.price, qty: 1 } },
+        };
+      }
+      const items = { ...prev.items };
+      if (items[item.id]) items[item.id] = { ...items[item.id], qty: items[item.id].qty + 1 };
+      else items[item.id] = { id: item.id, name: item.name, price: item.price, qty: 1 };
+      return {
+        restaurantId: restaurant ? restaurant.id : prev.restaurantId,
+        restaurantName: restaurant ? restaurant.name : prev.restaurantName,
+        items,
+      };
+    });
+  }
+
+  function handleRemove(restaurant, item){
+    setCart(prev => {
+      const items = { ...prev.items };
+      if (!items[item.id]) return prev;
+      const newQty = items[item.id].qty - 1;
+      if (newQty <= 0) delete items[item.id];
+      else items[item.id] = { ...items[item.id], qty: newQty };
+      const stillHasItems = Object.keys(items).length > 0;
+      return {
+        restaurantId: stillHasItems ? prev.restaurantId : null,
+        restaurantName: stillHasItems ? prev.restaurantName : null,
+        items,
+      };
+    });
+  }
+
+  const openRestaurant = RESTAURANTS.find(r => r.id === openId) || null;
+  const count = cartCount(cart);
+  const filtersActive = !!query || activeCuisines.size > 0 || pureVeg || sortBy !== "relevance";
+
+  return (
+    <React.Fragment>
+      <Header query={query} setQuery={setQuery} onSearchFocus={() => {}} />
+      <Hero query={query} setQuery={setQuery} onPickSuggestion={setQuery} />
+      <CuisineStrip active={activeCuisines} toggle={toggleCuisine} />
+      <Controls
+        count={filtered.length}
+        sortBy={sortBy} setSortBy={setSortBy}
+        pureVeg={pureVeg} setPureVeg={setPureVeg}
+        onClear={clearFilters} filtersActive={filtersActive}
+      />
+
+      <section className="grid-section" id="restaurant-grid">
+        {filtered.length === 0 ? (
+          <div className="empty-state">
+            <div className="icon">🍽️</div>
+            <h3>No restaurants match that</h3>
+            <p>Try a different dish, cuisine, or clear your filters to see everything nearby.</p>
+            <button className="btn-solid" onClick={clearFilters}>Clear filters</button>
+          </div>
+        ) : (
+          <div className="grid">
+            {filtered.map(r => <RestaurantCard key={r.id} r={r} onOpen={setOpenId} />)}
+          </div>
+        )}
+      </section>
+
+      <footer className="footer">
+        <div className="footer__inner">
+          <div className="footer__logo">zomato</div>
+          <div className="footer__grid">
+            <div className="footer__col">
+              <h4>For foodies</h4>
+              <a href="#">Order food online</a>
+              <a href="#">Restaurants near me</a>
+              <a href="#">Collections</a>
+              <a href="#">Best reviewers</a>
+            </div>
+            <div className="footer__col">
+              <h4>For restaurants</h4>
+              <a href="#">Partner with us</a>
+              <a href="#">Apps for you</a>
+              <a href="#">Learning centre</a>
+            </div>
+            <div className="footer__col">
+              <h4>Company</h4>
+              <a href="#">About us</a>
+              <a href="#">Careers</a>
+              <a href="#">Blog</a>
+              <a href="#">Investor relations</a>
+            </div>
+            <div className="footer__col">
+              <h4>Social</h4>
+              <a href="#">Instagram</a>
+              <a href="#">X / Twitter</a>
+              <a href="#">LinkedIn</a>
+            </div>
+          </div>
+          <div className="footer__bottom">
+            <span>© 2026 Zomato-style demo project. Built for learning, not affiliated with Zomato Ltd.</span>
+            <span>Made with React</span>
+          </div>
+        </div>
+      </footer>
+
+      {openRestaurant && (
+        <RestaurantModal
+          restaurant={openRestaurant}
+          cart={cart}
+          onClose={() => setOpenId(null)}
+          onAdd={handleAdd}
+          onRemove={handleRemove}
+        />
+      )}
+
+      {count > 0 && !drawerOpen && (
+        <button className="cart-bar" onClick={() => setDrawerOpen(true)}>
+          <span><b>{count}</b> item{count > 1 ? "s" : ""} in cart</span>
+          <span>₹{cartTotal(cart)} · View cart</span>
+        </button>
+      )}
+
+      {drawerOpen && (
+        <CartDrawer
+          cart={cart}
+          onClose={() => setDrawerOpen(false)}
+          onAdd={handleAdd}
+          onRemove={handleRemove}
+        />
+      )}
+    </React.Fragment>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+
+<script>
+  (function(){
+    var src = document.getElementById("app-source").textContent;
+    var compiled = Babel.transform(src, {
+      presets: [["react", { runtime: "classic" }]]
+    }).code;
+    var s = document.createElement("script");
+    s.textContent = compiled;
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
